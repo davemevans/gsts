@@ -294,7 +294,7 @@ const credentialsManager = new CredentialsManager(logger, argv.awsRegion, argv['
       if (argv.username) {
         logger.debug(`Pre-filling email with ${argv.username}`);
 
-        await page.fill('input[type=email]', argv.username)
+        await page.fill('input[name=identifier]:visible, input[type=email]:visible', argv.username)
       }
 
       await page.waitForResponse('https://signin.aws.amazon.com/saml');
